@@ -266,5 +266,6 @@ If you use this code, data or models, please cite:
 > Aghabozorgi, P., Couto, C., Laím, L., Santiago, A., 2026. Explainable neural network surrogates for simulated gas temperatures and smoke-layer height in single-compartment fires. Engineering Applications of Artificial Intelligence, 117085.
 > Article DOI: [10.1016/j.engappai.2026.117085](https://doi.org/10.1016/j.engappai.2026.117085)
 > Repository: <https://github.com/paghabozorgi/Source-Data-EAAI>
+> Repository DOI: [10.5281/zenodo.25798096](https://doi.org/10.5281/zenodo.25798096)
 
 Contact: Pegah Aghabozorgi, pa@uc.pt
