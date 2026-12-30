@@ -1,0 +1,253 @@
+{
+  "architecture": {
+    "head": {
+      "in_features": 128,
+      "out_features": 6,
+      "outputs": [
+        "mean_log_targets",
+        "raw_scale_targets"
+      ],
+      "type": "Linear"
+    },
+    "input_features": 15,
+    "mode": "multi",
+    "model_name": "512_ReLU_128_ReLU_128_ReLU",
+    "n_targets": 3,
+    "trunk": [
+      {
+        "in_features": 15,
+        "out_features": 512,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 512,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      }
+    ],
+    "variance": {
+      "clamps": [],
+      "epsilon": 1e-06,
+      "transformation": "softplus(raw_scale) + epsilon"
+    }
+  },
+  "completed_utc": "2026-08-19T16:38:03.952598+00:00",
+  "created_utc": "2026-08-19T15:16:20.852085+00:00",
+  "dataset": {
+    "identity": {
+      "basis": "ordered parsed ID, feature, and physical-target values",
+      "n_input_files": 16500,
+      "sha256": "01082513d061ea2a73d21b23986f70bf8523d546850f263463b15b8fb486d49a"
+    },
+    "path": "<EAAI_ROOT>/dataset/fire_scenarios_multi.h5"
+  },
+  "format": "heteroscedastic-deep-ensemble-manifest-v1",
+  "git": {
+    "commit": "5c12eeb5f339a5848263da155c78ed90413a3cf0",
+    "working_tree_dirty": true
+  },
+  "loss": {
+    "formula": "0.5 * (log(2*pi) + log(variance) + (target-mean)^2/variance)",
+    "name": "full_gaussian_negative_log_likelihood",
+    "numerical_limits": {
+      "additional_clamps": [],
+      "non_finite_batch_behavior": "raise an error and stop",
+      "variance_epsilon": 1e-06
+    },
+    "reduction": "mean over rows",
+    "space": "natural-log temperature",
+    "variance_transformation": "softplus(raw_scale) + 1e-6"
+  },
+  "members": [
+    {
+      "best_epoch": 184,
+      "best_validation_loss": -2.8562796792974483,
+      "member_index": 0,
+      "member_name": "member_000",
+      "metadata_path": "member_000/metadata.json",
+      "seeds": {
+        "bootstrap": 2099784219,
+        "dataloader": 1691623607,
+        "numpy": 2669555309,
+        "python": 3444837047,
+        "torch_cpu": 2046530742,
+        "torch_cuda": 3581440988
+      },
+      "weights_path": "member_000/model_weights.pth"
+    },
+    {
+      "best_epoch": 83,
+      "best_validation_loss": -2.463590649803041,
+      "member_index": 1,
+      "member_name": "member_001",
+      "metadata_path": "member_001/metadata.json",
+      "seeds": {
+        "bootstrap": 2861903415,
+        "dataloader": 2308860487,
+        "numpy": 3645748255,
+        "python": 3329053876,
+        "torch_cpu": 2086902591,
+        "torch_cuda": 1553161135
+      },
+      "weights_path": "member_001/model_weights.pth"
+    },
+    {
+      "best_epoch": 110,
+      "best_validation_loss": -2.558669667412113,
+      "member_index": 2,
+      "member_name": "member_002",
+      "metadata_path": "member_002/metadata.json",
+      "seeds": {
+        "bootstrap": 2908183411,
+        "dataloader": 3843625174,
+        "numpy": 2752441786,
+        "python": 955475868,
+        "torch_cpu": 3975967670,
+        "torch_cuda": 136649803
+      },
+      "weights_path": "member_002/model_weights.pth"
+    },
+    {
+      "best_epoch": 200,
+      "best_validation_loss": -2.8760306600195347,
+      "member_index": 3,
+      "member_name": "member_003",
+      "metadata_path": "member_003/metadata.json",
+      "seeds": {
+        "bootstrap": 1999388973,
+        "dataloader": 3987618111,
+        "numpy": 4223867394,
+        "python": 2541583436,
+        "torch_cpu": 1203649471,
+        "torch_cuda": 1034277224
+      },
+      "weights_path": "member_003/model_weights.pth"
+    },
+    {
+      "best_epoch": 117,
+      "best_validation_loss": -2.556789734341125,
+      "member_index": 4,
+      "member_name": "member_004",
+      "metadata_path": "member_004/metadata.json",
+      "seeds": {
+        "bootstrap": 4035621986,
+        "dataloader": 4272427883,
+        "numpy": 3013295427,
+        "python": 964687612,
+        "torch_cpu": 1566212483,
+        "torch_cuda": 3585126218
+      },
+      "weights_path": "member_004/model_weights.pth"
+    }
+  ],
+  "optimizer": {
+    "learning_rate": 0.001,
+    "name": "AdamW",
+    "weight_decay": 0.01
+  },
+  "run_signature": {
+    "architecture_file": "<EAAI_ROOT>/architecture_search/multi_5seed/selected_architecture_multi.json",
+    "architecture_file_sha256": "7c7d24b5fd10212f7d799084b804707d8bcd6768c767ef4538e269762bb70e95",
+    "base_seed": 42,
+    "batch_size": 32768,
+    "chunk_size": 1000000,
+    "dataset_path": "<EAAI_ROOT>/dataset/fire_scenarios_multi.h5",
+    "learning_rate": 0.001,
+    "members": 5,
+    "mode": "multi",
+    "models_file": "<EAAI_ROOT>/models.json",
+    "models_file_sha256": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da",
+    "scaler_sha256": "c582e6e3b9e0481d42d62e89519ee31e74e2e117b4e4ccfc69f11a7d74255a13",
+    "scenario_bootstrap": false,
+    "split_manifest_sha256": "65b08ee79d353d48e801b090fe2c04b77e010404ae1022f8d4ad37fc3a2c7c75",
+    "weight_decay": 0.01
+  },
+  "scaler": {
+    "feature_columns": [
+      "Span",
+      "Length/Span",
+      "Height/Span",
+      "rx",
+      "ry",
+      "FLD",
+      "Opening factor",
+      "Skylight factor",
+      "ux1",
+      "uy1",
+      "ux2",
+      "uy2",
+      "uz",
+      "Radiative fraction",
+      "Time"
+    ],
+    "mode": "multi",
+    "scaler_sha256": "c582e6e3b9e0481d42d62e89519ee31e74e2e117b4e4ccfc69f11a7d74255a13",
+    "scaler_source_manifest_sha256": "65b08ee79d353d48e801b090fe2c04b77e010404ae1022f8d4ad37fc3a2c7c75",
+    "scaler_type": "PowerTransformer",
+    "target_columns": [
+      "LLT",
+      "ULT",
+      "HGT"
+    ]
+  },
+  "selected_architecture": {
+    "models_catalog": {
+      "path": "<EAAI_ROOT>/models.json",
+      "sha256": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da"
+    },
+    "path": "<EAAI_ROOT>/architecture_search/multi_5seed/selected_architecture_multi.json",
+    "sha256": "7c7d24b5fd10212f7d799084b804707d8bcd6768c767ef4538e269762bb70e95"
+  },
+  "software_versions": {
+    "cuda_runtime": "12.6",
+    "cudnn": "91002",
+    "h5py": "3.16.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "platform": "Linux-4.18.0-348.el8.0.2.x86_64-x86_64-with-glibc2.28",
+    "python": "3.14.2",
+    "scikit-learn": "1.9.0",
+    "torch": "2.13.0+cu126"
+  },
+  "source_ensemble_manifest_sha256": "0fc9674d546291279657a4423ffc4a5ed046fbe881a67b982c1b6c0d701099ec",
+  "split_manifest": {
+    "path": "<EAAI_ROOT>/dataset/fire_scenario_splits_multi.json",
+    "sha256": "65b08ee79d353d48e801b090fe2c04b77e010404ae1022f8d4ad37fc3a2c7c75",
+    "train_sha256": "a04c7ffe9a4e28489a1031d75b35d9df54b4243142fef715a21d6f288b2ee57c",
+    "validation_sha256": "fb52bcf5948906e5e0b68aa36518352d52cab181f9e0b451bfc91b873b88e273"
+  },
+  "status": "complete",
+  "target_transformation": {
+    "forward": "log(['LLT', 'ULT', 'HGT'])",
+    "inverse": "elementwise exp(mean_log_targets)",
+    "source": [
+      "LLT",
+      "ULT",
+      "HGT"
+    ],
+    "training_target": "elementwise natural logarithm"
+  },
+  "training": {
+    "base_seed": 42,
+    "batch_size": 32768,
+    "device_requested": "cuda",
+    "early_stopping_patience": 20,
+    "epochs": 5000,
+    "members": 5,
+    "scenario_bootstrap": false
+  }
+}

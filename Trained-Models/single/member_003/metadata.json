@@ -1,0 +1,141 @@
+{
+  "architecture": {
+    "head": {
+      "in_features": 128,
+      "out_features": 2,
+      "outputs": [
+        "mean_log_targets",
+        "raw_scale_targets"
+      ],
+      "type": "Linear"
+    },
+    "input_features": 17,
+    "mode": "single",
+    "model_name": "128_ReLU_128_ReLU_128_ReLU_128_ReLU_128_ReLU",
+    "n_targets": 1,
+    "trunk": [
+      {
+        "in_features": 17,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      }
+    ],
+    "variance": {
+      "clamps": [],
+      "epsilon": 1e-06,
+      "transformation": "softplus(raw_scale) + epsilon"
+    }
+  },
+  "best_epoch": 104,
+  "best_validation_loss": -3.156532264775155,
+  "completed_utc": "2026-08-19T23:25:39.344880+00:00",
+  "device": "cuda",
+  "diversity_source": "initialization and training-order seeds only",
+  "early_stopped": true,
+  "epochs_completed": 124,
+  "format": "heteroscedastic-deep-ensemble-member-metadata-v1",
+  "loss": {
+    "formula": "0.5 * (log(2*pi) + log(variance) + (target-mean)^2/variance)",
+    "name": "full_gaussian_negative_log_likelihood",
+    "numerical_limits": {
+      "additional_clamps": [],
+      "non_finite_batch_behavior": "raise an error and stop",
+      "variance_epsilon": 1e-06
+    },
+    "reduction": "mean over rows",
+    "space": "natural-log temperature",
+    "variance_transformation": "softplus(raw_scale) + 1e-6"
+  },
+  "member_index": 3,
+  "member_name": "member_003",
+  "optimizer": {
+    "learning_rate": 0.001,
+    "name": "AdamW",
+    "weight_decay": 0.01
+  },
+  "preprocessing": {
+    "feature_columns": [
+      "Span",
+      "Length/Span",
+      "Height/Span",
+      "rx",
+      "ry",
+      "FLD",
+      "Opening factor",
+      "Skylight factor",
+      "ux1",
+      "uy1",
+      "ux2",
+      "uy2",
+      "uz",
+      "Radiative fraction",
+      "rsx",
+      "rsy",
+      "Time"
+    ],
+    "mode": "single",
+    "scaler_sha256": "d97fb77f1bfdf46547b4cc2178302cef7556025169dc49696b646359a5f98ad6",
+    "scaler_source_manifest_sha256": "8f621764af70e2d704503eb4791cf01ce214534dfbcd82f11e5a469563bd5490",
+    "scaler_type": "PowerTransformer",
+    "target_columns": [
+      "Temperature"
+    ]
+  },
+  "scenario_bootstrap": {
+    "enabled": false
+  },
+  "seeds": {
+    "bootstrap": 1999388973,
+    "dataloader": 3987618111,
+    "numpy": 4223867394,
+    "python": 2541583436,
+    "torch_cpu": 1203649471,
+    "torch_cuda": 1034277224
+  },
+  "split_hashes": {
+    "train": "311a0036483179960dd6886693971eff2dc08d8629033f1b7eb8f663cf33d2f9",
+    "validation": "f26ebf0cd6a35c9f464bd6dfdd9134586823166e510f12f182596c132f0e0dee"
+  },
+  "target_transformation": {
+    "forward": "log(Temperature)",
+    "inverse": "exp(mean_log_temperature)",
+    "source": "Temperature",
+    "training_target": "natural logarithm"
+  },
+  "training_seconds_this_invocation": 10987.165600025095
+}

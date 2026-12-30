@@ -1,0 +1,117 @@
+{
+  "format": "selected-architecture-v1",
+  "input_features": 17,
+  "mode": "single",
+  "model_name": "128_ReLU_128_ReLU_128_ReLU_128_ReLU_128_ReLU",
+  "output_features": 1,
+  "point_model_parameters": 68481,
+  "provenance": {
+    "git": {
+      "commit": "fb03d7cc056eebbe57ae18842c15e75d61dde1bb",
+      "working_tree_dirty": true
+    },
+    "software_versions": {
+      "h5py": "3.16.0",
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.1",
+      "pandas": "3.0.5",
+      "platform": "Linux-4.18.0-348.el8.0.2.x86_64-x86_64-with-glibc2.28",
+      "python": "3.14.2",
+      "scikit-learn": "1.9.0",
+      "torch": "2.13.0+cu126"
+    },
+    "step02_selected_architecture": {
+      "architectures_file_sha256": "5619ca9846caced9df4623addb9286374999b56795e57bf42e8978c34f5546f5",
+      "git_commit": "fef477c042b9d5a65e591358af1855534ebd9602",
+      "models_file_sha256": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da",
+      "protocol_sha256": "ffe76709b5ffadb984d56490ec9ff6124dbe39feb131c4bd38dcb99ceed4c7ee",
+      "results_sha256": "b45d530f191c0391e00ca0a2d7f4bdaa19b1f88d5c0add33ec620de6e10aaa04",
+      "scaler_fingerprint": "d97fb77f1bfdf46547b4cc2178302cef7556025169dc49696b646359a5f98ad6",
+      "split_manifest_sha256": "ae4c488081047a27a19ffe5ee7723a9e6ea344b9cef603c30c073bc717042aef"
+    },
+    "step03_inputs_sha256": {
+      "dataset": "396840a93774d7691090f9844f1fdb68082b7d312c62936b6489ed030b9b6854",
+      "evaluation_config": "1921342d6e16d8aff0787ff93fede9c81271a8229800f0e54e17c279d3a38eb2",
+      "legacy_ensemble_manifest": "950baf33b5c13676d5175032357958717c7e35af45def539c134e8d041fbebec",
+      "manifest": "ae4c488081047a27a19ffe5ee7723a9e6ea344b9cef603c30c073bc717042aef",
+      "models_catalog": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da",
+      "ranking": "6b8de3388ba0edf248583dae2bdead0c7ad5be7aeadf755ab61e5fbe64079bb3",
+      "results": "b45d530f191c0391e00ca0a2d7f4bdaa19b1f88d5c0add33ec620de6e10aaa04",
+      "scaler": "24f5008e9afd9571c4fd46a41519fe314057517e0a7fa8dd65826072ca1102d8",
+      "selection": "6f29f82a80a58035e49d3310d8cf12088066d4536cb860ecfd94beec5da4d1b1",
+      "step02_selected_architecture": "6d149c3e9fe8aff8ea9c29fa587918717e390bac6d7584bb21d58aba3eca680e"
+    }
+  },
+  "selected_at_utc": "2026-08-19T10:02:38.255433+00:00",
+  "selection": {
+    "equivalence_noise_floor": 3.0437728549732512e-05,
+    "equivalence_set": [
+      "256_ReLU_256_ReLU_256_ReLU_256_ReLU",
+      "128_ReLU_128_ReLU_128_ReLU_128_ReLU_128_ReLU",
+      "512_ReLU_512_ReLU_512_ReLU_512_ReLU_512_ReLU",
+      "512_ReLU_512_ReLU_512_ReLU_512_ReLU",
+      "256_ReLU_256_ReLU_256_ReLU_256_ReLU_256_ReLU"
+    ],
+    "margin_from_validation_rank_1": 1.2033777983533334e-05,
+    "override_reason": "Chosen by the configured parsimony rule from the validation-only equivalence set; no test metric entered the decision.",
+    "r2_validation_mean": 0.9999210435598238,
+    "r2_validation_std": 1.5609151703406492e-05,
+    "rank": 2,
+    "ranking_metric": "r2_validation_mean",
+    "ranking_split": "validation",
+    "representative_rule": "fewest_parameters_then_validation_rank_then_model_name",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "test_metrics_used_for_selection": false,
+    "top_n": 5
+  },
+  "trunk": {
+    "layers": [
+      {
+        "in_features": 17,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      }
+    ]
+  }
+}

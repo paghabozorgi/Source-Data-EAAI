@@ -1,0 +1,131 @@
+{
+  "format": "sampling-diagnostics-config-v1",
+  "dataset": {
+    "id_column": "ID",
+    "expected_rows": 16500,
+    "current_roles": [
+      "train",
+      "validation",
+      "calibration",
+      "test"
+    ]
+  },
+  "generator": {
+    "numeric_tolerance": 1e-09,
+    "opening_placement_tolerance_m": 0.0051,
+    "accepted_rows_multiple": 15,
+    "maximum_attempts_per_requested_row": 100,
+    "fire_location_clearance_m": 3.0,
+    "length_to_span_bounds": [2.0, 6.0],
+    "height_to_span_bounds": [0.15, 0.3],
+    "low_height_threshold_m": 8.0,
+    "low_height_opening_base_bounds_m": [1.5, 2.5],
+    "high_height_opening_base_bounds_m": [2.0, 3.0],
+    "opening_height_multiplier": 2.0,
+    "maximum_opening_width_span_fraction": 0.2,
+    "opening_wall_position_codes": [
+      "L1",
+      "L2",
+      "R1",
+      "R2",
+      "F",
+      "B"
+    ],
+    "openings_per_scenario": 2,
+    "reparameterization_rounding": {
+      "ratios_decimal_places": 4,
+      "normalised_coordinates_decimal_places": 4,
+      "vertical_offset_decimal_places": 2
+    },
+    "study_replay": {
+      "rows": 16500,
+      "seed": 42,
+      "historical_stream_exactly_recoverable": false,
+      "limitation": "The delivered table combines historical generation work and the opening-location schedule was shuffled with an unseeded numpy.default_rng(); this replay is representative, not the exact historical proposal stream."
+    }
+  },
+  "raw_columns": [
+    "ID",
+    "Span",
+    "Length",
+    "Height",
+    "Fire location (xo)",
+    "Fire location (yo)",
+    "Fire size (FLD)",
+    "Opening factor",
+    "Skylight",
+    "Opening location (xo1)",
+    "Opening location (yo1)",
+    "Opening location (zo1)",
+    "Opening location (xo2)",
+    "Opening location (yo2)",
+    "Opening location (zo2)",
+    "Radiative fraction"
+  ],
+  "primary_variables": [
+    {"name": "Span", "minimum": 20.0, "maximum": 60.0, "precision_decimal_places": 1, "unit": "m", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Length", "minimum": 40.0, "maximum": 300.0, "precision_decimal_places": 1, "unit": "m", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Height", "minimum": 6.0, "maximum": 18.0, "precision_decimal_places": 1, "unit": "m", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Fire location (xo)", "minimum": -27.0, "maximum": 27.0, "precision_decimal_places": 2, "unit": "m", "sampling": "conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Fire location (yo)", "minimum": -147.0, "maximum": 147.0, "precision_decimal_places": 2, "unit": "m", "sampling": "conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Fire size (FLD)", "minimum": 1755.0, "maximum": 7020.0, "precision_decimal_places": 1, "unit": "MJ/m^2", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Opening factor", "minimum": 0.01, "maximum": 0.04, "precision_decimal_places": 4, "unit": "m^(1/2)", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Skylight", "minimum": 0.0, "maximum": 0.04, "precision_decimal_places": 4, "unit": "dimensionless", "sampling": "discrete_uniform_lattice", "reference": "direct_prescription"},
+    {"name": "Opening location (xo1)", "minimum": -30.0, "maximum": 30.0, "precision_decimal_places": 2, "unit": "m", "sampling": "wall_code_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Opening location (yo1)", "minimum": -150.0, "maximum": 150.0, "precision_decimal_places": 2, "unit": "m", "sampling": "wall_code_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Opening location (zo1)", "minimum": 1.5, "maximum": 3.0, "precision_decimal_places": 2, "unit": "m", "sampling": "height_regime_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Opening location (xo2)", "minimum": -30.0, "maximum": 30.0, "precision_decimal_places": 2, "unit": "m", "sampling": "wall_code_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Opening location (yo2)", "minimum": -150.0, "maximum": 150.0, "precision_decimal_places": 2, "unit": "m", "sampling": "wall_code_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Opening location (zo2)", "minimum": 1.5, "maximum": 3.0, "precision_decimal_places": 2, "unit": "m", "sampling": "height_regime_conditional_discrete_uniform_lattice", "reference": "global_envelope_only"},
+    {"name": "Radiative fraction", "minimum": 0.25, "maximum": 0.4, "precision_decimal_places": 3, "unit": "dimensionless", "sampling": "discrete_uniform_lattice_after_opening_feasibility", "reference": "direct_prescription"}
+  ],
+  "reparameterized_variables": [
+    {"name": "Span", "formula": "Span", "minimum": 20.0, "maximum": 60.0, "unit": "m", "reference": "direct_prescription"},
+    {"name": "Length/Span", "formula": "Length / Span", "minimum": 2.0, "maximum": 6.0, "unit": "dimensionless", "reference": "admissible_bound_not_uniform_null"},
+    {"name": "Height/Span", "formula": "Height / Span", "minimum": 0.15, "maximum": 0.3, "unit": "dimensionless", "reference": "admissible_bound_not_uniform_null"},
+    {"name": "rx", "formula": "Fire location (xo) / (0.5 * Span - fire_location_clearance_m)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "conditional_transform"},
+    {"name": "ry", "formula": "Fire location (yo) / (0.5 * Length - fire_location_clearance_m)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "conditional_transform"},
+    {"name": "FLD", "formula": "Fire size (FLD)", "minimum": 1755.0, "maximum": 7020.0, "unit": "MJ/m^2", "reference": "direct_prescription"},
+    {"name": "Opening factor", "formula": "Opening factor", "minimum": 0.01, "maximum": 0.04, "unit": "m^(1/2)", "reference": "direct_prescription"},
+    {"name": "Skylight factor", "formula": "Skylight", "minimum": 0.0, "maximum": 0.04, "unit": "dimensionless", "reference": "direct_prescription"},
+    {"name": "ux1", "formula": "Opening location (xo1) / (0.5 * Span)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "wall_code_conditional_transform"},
+    {"name": "uy1", "formula": "Opening location (yo1) / (0.5 * Length)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "wall_code_conditional_transform"},
+    {"name": "ux2", "formula": "Opening location (xo2) / (0.5 * Span)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "wall_code_conditional_transform"},
+    {"name": "uy2", "formula": "Opening location (yo2) / (0.5 * Length)", "minimum": -1.0, "maximum": 1.0, "unit": "dimensionless", "reference": "wall_code_conditional_transform"},
+    {"name": "uz", "formula": "Opening location (zo1) minus the height-regime opening base", "minimum": 0.0, "maximum": 1.0, "unit": "m", "reference": "height_regime_conditional_transform"},
+    {"name": "Radiative fraction", "formula": "Radiative fraction", "minimum": 0.25, "maximum": 0.4, "unit": "dimensionless", "reference": "direct_prescription"}
+  ],
+  "diagnostics": {
+    "reference_boundary_tolerance": 0.0012,
+    "histogram_bins": 30,
+    "uniformity_equal_width_bins": 20,
+    "correlation_absolute_threshold": 0.1,
+    "conditional_acceptance_bins": {
+      "Span": [20.0, 28.0, 36.0, 44.0, 52.0, 60.0],
+      "Opening factor": [0.01, 0.016, 0.022, 0.028, 0.034, 0.04],
+      "Height/Span": [0.15, 0.18, 0.21, 0.24, 0.27, 0.3]
+    },
+    "replay_distribution_bins": {
+      "Opening factor": [0.01, 0.016, 0.022, 0.028, 0.034, 0.04],
+      "ux1": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+      "uy1": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+      "ux2": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+      "uy2": [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    },
+    "coverage_grid": {
+      "Length/Span": [2.0, 2.8, 3.6, 4.4, 5.2, 6.0],
+      "Height/Span": [0.15, 0.18, 0.21, 0.24, 0.27, 0.3],
+      "Opening factor": [0.01, 0.016, 0.022, 0.028, 0.034, 0.04]
+    },
+    "admissible_volume_monte_carlo": {
+      "samples": 500000,
+      "seed": 20260821,
+      "confidence_level": 0.95
+    },
+    "plots": {
+      "dpi": 160,
+      "width_inches": 8.0,
+      "height_inches": 5.0
+    }
+  }
+}

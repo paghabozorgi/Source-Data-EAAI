@@ -1,0 +1,89 @@
+{
+  "alpha": 0.05,
+  "calibration_scenario_count": 1650,
+  "calibration_scenario_ids_hash": "0ee41a53d5fa46a712f88b9d656c8ad3603d1f8892db8adcd294b784e8811015",
+  "calibration_split_hash": "53f8568d2cbaeba2113add5d318b93fff5ee61a1b2553708428671f648469a31",
+  "coverage_target": {
+    "pointwise": "marginal individual sensor/time prediction",
+    "scenario_simultaneous": "complete scenario history"
+  },
+  "ensemble_manifest_sha256": "08b8cfd67fec9b9923037677ace198cafd48930e0929220599c3c9175c8a871d",
+  "format": "deep-ensemble-conformal-calibration-v1",
+  "mode": "single",
+  "pointwise_quantile": 0.9127441427232732,
+  "provenance": {
+    "created_utc": "2026-08-20T08:16:31.779558+00:00",
+    "execution_command": [
+      "<EAAI_ROOT>/.venv/bin/python",
+      "evaluate_deep_ensemble.py",
+      "calibrate",
+      "--mode",
+      "single",
+      "--dataset-path",
+      "dataset/fire_scenarios_single.h5",
+      "--split-manifest",
+      "dataset/fire_scenario_splits_single.json",
+      "--scaler-path",
+      "dataset/fire_train_scaler_single.pkl",
+      "--ensemble-manifest",
+      "deep_ensemble_single/ensemble_manifest.json",
+      "--output-dir",
+      "ensemble_results_single",
+      "--alpha",
+      "0.05",
+      "--scale-floor",
+      "0.001",
+      "--batch-size",
+      "32768",
+      "--chunk-size",
+      "1000000",
+      "--num-workers",
+      "0",
+      "--device",
+      "cuda"
+    ],
+    "git": {
+      "commit": "5c12eeb5f339a5848263da155c78ed90413a3cf0",
+      "working_tree_dirty": true
+    },
+    "inputs": {
+      "dataset": {
+        "path": "<EAAI_ROOT>/dataset/fire_scenarios_single.h5",
+        "sha256": "396840a93774d7691090f9844f1fdb68082b7d312c62936b6489ed030b9b6854"
+      },
+      "ensemble_manifest": {
+        "path": "<EAAI_ROOT>/deep_ensemble_single/ensemble_manifest.json",
+        "sha256": "08b8cfd67fec9b9923037677ace198cafd48930e0929220599c3c9175c8a871d"
+      },
+      "scaler": {
+        "path": "<EAAI_ROOT>/dataset/fire_train_scaler_single.pkl",
+        "sha256": "24f5008e9afd9571c4fd46a41519fe314057517e0a7fa8dd65826072ca1102d8"
+      },
+      "split_manifest": {
+        "path": "<EAAI_ROOT>/dataset/fire_scenario_splits_single.json",
+        "sha256": "ae4c488081047a27a19ffe5ee7723a9e6ea344b9cef603c30c073bc717042aef"
+      }
+    },
+    "software_versions": {
+      "h5py": "3.16.0",
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.1",
+      "pandas": "3.0.5",
+      "platform": "Linux-4.18.0-348.el8.0.2.x86_64-x86_64-with-glibc2.28",
+      "python": "3.14.2",
+      "scikit-learn": "1.9.0",
+      "torch": "2.13.0+cu126"
+    }
+  },
+  "quantile_rule": "finite-sample higher",
+  "quantiles": {
+    "pointwise": 0.9127441427232732,
+    "scenario_simultaneous": 3.2224824100641207
+  },
+  "scale_floor": 0.001,
+  "simultaneous_quantile": 3.2224824100641207,
+  "source_manifest_sha256": "8f621764af70e2d704503eb4791cf01ce214534dfbcd82f11e5a469563bd5490",
+  "target_columns": [
+    "Temperature"
+  ]
+}

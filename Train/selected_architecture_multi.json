@@ -1,0 +1,101 @@
+{
+  "format": "selected-architecture-v1",
+  "input_features": 15,
+  "mode": "multi",
+  "model_name": "512_ReLU_128_ReLU_128_ReLU",
+  "output_features": 3,
+  "point_model_parameters": 90755,
+  "provenance": {
+    "git": {
+      "commit": "fb03d7cc056eebbe57ae18842c15e75d61dde1bb",
+      "working_tree_dirty": true
+    },
+    "software_versions": {
+      "h5py": "3.16.0",
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.1",
+      "pandas": "3.0.5",
+      "platform": "Linux-4.18.0-348.el8.0.2.x86_64-x86_64-with-glibc2.28",
+      "python": "3.14.2",
+      "scikit-learn": "1.9.0",
+      "torch": "2.13.0+cu126"
+    },
+    "step02_selected_architecture": {
+      "architectures_file_sha256": "9e8a3c23ce6c3251d13561b022d496622d4f3e64c511759fb0007a8f98698128",
+      "git_commit": "fef477c042b9d5a65e591358af1855534ebd9602",
+      "models_file_sha256": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da",
+      "protocol_sha256": "26057fbad6e7a4773bc17d61807d096af33877e5149e1e31f793be72ef3e1a82",
+      "results_sha256": "c542a3b9b877041b3afcc0512e2328e8b8ce0d95d5feb09370d76eb6af3b00ab",
+      "scaler_fingerprint": "c582e6e3b9e0481d42d62e89519ee31e74e2e117b4e4ccfc69f11a7d74255a13",
+      "split_manifest_sha256": "21311337b9386ef3432d39bb43d000267a5d4123d5ff75564e82d6e122b1f5fa"
+    },
+    "step03_inputs_sha256": {
+      "dataset": "c6afdd83c133458b1f221be18fde6e34285f9ba6d65bcb9002847c6b58fe46db",
+      "evaluation_config": "1921342d6e16d8aff0787ff93fede9c81271a8229800f0e54e17c279d3a38eb2",
+      "legacy_ensemble_manifest": "043f68eade199b270e445dbfd9cd5b16d93a654db9b58dcd11cd7a89c93d4308",
+      "manifest": "21311337b9386ef3432d39bb43d000267a5d4123d5ff75564e82d6e122b1f5fa",
+      "models_catalog": "aaaca762a8eb508bd90219ee6dfe8dec3ab744f44c18f4d1ea779717c4c701da",
+      "ranking": "841134d09229e8a58a0b2db4685ec724ad91c6ded81defd954cbc371f16053ed",
+      "results": "c542a3b9b877041b3afcc0512e2328e8b8ce0d95d5feb09370d76eb6af3b00ab",
+      "scaler": "560bc85e5364fe04c7f7dfce62329917df70f73281e1b5a3c9f294e85e178f79",
+      "selection": "9ee6f1fe54b92989fa292302ad4275928a80ceec037d2a4c49d79f23790aa17f",
+      "step02_selected_architecture": "db3c4f664cff246752639a63b07c469706d3eee52d6ffcedf68fa00e686d2aca"
+    }
+  },
+  "selected_at_utc": "2026-08-19T09:55:21.868472+00:00",
+  "selection": {
+    "equivalence_noise_floor": 0.0004811707588597861,
+    "equivalence_set": [
+      "512_ReLU_512_ReLU_128_ReLU",
+      "512_ReLU_256_ReLU_256_ReLU_128_ReLU",
+      "512_ReLU_128_ReLU_128_ReLU",
+      "256_ReLU_256_ReLU_256_ReLU",
+      "256_ReLU_256_ReLU_128_ReLU_128_ReLU_128_ReLU"
+    ],
+    "margin_from_validation_rank_1": 0.0002022006316639846,
+    "override_reason": "Chosen by the configured parsimony rule from the validation-only equivalence set; no test metric entered the decision.",
+    "r2_validation_mean": 0.9971443912823142,
+    "r2_validation_std": 0.0004554240626159698,
+    "rank": 3,
+    "ranking_metric": "r2_validation_mean",
+    "ranking_split": "validation",
+    "representative_rule": "fewest_parameters_then_validation_rank_then_model_name",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "test_metrics_used_for_selection": false,
+    "top_n": 5
+  },
+  "trunk": {
+    "layers": [
+      {
+        "in_features": 15,
+        "out_features": 512,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 512,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      }
+    ]
+  }
+}

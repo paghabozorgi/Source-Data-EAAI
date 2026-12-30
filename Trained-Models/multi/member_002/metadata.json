@@ -1,0 +1,129 @@
+{
+  "architecture": {
+    "head": {
+      "in_features": 128,
+      "out_features": 6,
+      "outputs": [
+        "mean_log_targets",
+        "raw_scale_targets"
+      ],
+      "type": "Linear"
+    },
+    "input_features": 15,
+    "mode": "multi",
+    "model_name": "512_ReLU_128_ReLU_128_ReLU",
+    "n_targets": 3,
+    "trunk": [
+      {
+        "in_features": 15,
+        "out_features": 512,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 512,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      },
+      {
+        "in_features": 128,
+        "out_features": 128,
+        "type": "Linear"
+      },
+      {
+        "type": "ReLU"
+      }
+    ],
+    "variance": {
+      "clamps": [],
+      "epsilon": 1e-06,
+      "transformation": "softplus(raw_scale) + epsilon"
+    }
+  },
+  "best_epoch": 110,
+  "best_validation_loss": -2.558669667412113,
+  "completed_utc": "2026-08-19T16:01:14.049590+00:00",
+  "device": "cuda",
+  "diversity_source": "initialization and training-order seeds only",
+  "early_stopped": true,
+  "epochs_completed": 130,
+  "format": "heteroscedastic-deep-ensemble-member-metadata-v1",
+  "loss": {
+    "formula": "0.5 * (log(2*pi) + log(variance) + (target-mean)^2/variance)",
+    "name": "full_gaussian_negative_log_likelihood",
+    "numerical_limits": {
+      "additional_clamps": [],
+      "non_finite_batch_behavior": "raise an error and stop",
+      "variance_epsilon": 1e-06
+    },
+    "reduction": "mean over rows",
+    "space": "natural-log temperature",
+    "variance_transformation": "softplus(raw_scale) + 1e-6"
+  },
+  "member_index": 2,
+  "member_name": "member_002",
+  "optimizer": {
+    "learning_rate": 0.001,
+    "name": "AdamW",
+    "weight_decay": 0.01
+  },
+  "preprocessing": {
+    "feature_columns": [
+      "Span",
+      "Length/Span",
+      "Height/Span",
+      "rx",
+      "ry",
+      "FLD",
+      "Opening factor",
+      "Skylight factor",
+      "ux1",
+      "uy1",
+      "ux2",
+      "uy2",
+      "uz",
+      "Radiative fraction",
+      "Time"
+    ],
+    "mode": "multi",
+    "scaler_sha256": "c582e6e3b9e0481d42d62e89519ee31e74e2e117b4e4ccfc69f11a7d74255a13",
+    "scaler_source_manifest_sha256": "65b08ee79d353d48e801b090fe2c04b77e010404ae1022f8d4ad37fc3a2c7c75",
+    "scaler_type": "PowerTransformer",
+    "target_columns": [
+      "LLT",
+      "ULT",
+      "HGT"
+    ]
+  },
+  "scenario_bootstrap": {
+    "enabled": false
+  },
+  "seeds": {
+    "bootstrap": 2908183411,
+    "dataloader": 3843625174,
+    "numpy": 2752441786,
+    "python": 955475868,
+    "torch_cpu": 3975967670,
+    "torch_cuda": 136649803
+  },
+  "split_hashes": {
+    "train": "a04c7ffe9a4e28489a1031d75b35d9df54b4243142fef715a21d6f288b2ee57c",
+    "validation": "fb52bcf5948906e5e0b68aa36518352d52cab181f9e0b451bfc91b873b88e273"
+  },
+  "target_transformation": {
+    "forward": "log(['LLT', 'ULT', 'HGT'])",
+    "inverse": "elementwise exp(mean_log_targets)",
+    "source": [
+      "LLT",
+      "ULT",
+      "HGT"
+    ],
+    "training_target": "elementwise natural logarithm"
+  },
+  "training_seconds_this_invocation": 803.2321096998639
+}
